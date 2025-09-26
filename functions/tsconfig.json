@@ -1,0 +1,5 @@
+{
+  "compilerOptions": { /* lo que ya tienes */ },
+  "include": ["src", "vite.config.ts", "env.d.ts"],
+  "exclude": ["functions"]
+}

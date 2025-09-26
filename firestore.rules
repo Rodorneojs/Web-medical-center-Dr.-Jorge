@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Público: leer contenido del sitio
+    match /services/{id} { allow read: if true; allow write: if false; }
+    match /doctor/{doc}   { allow read: if true; allow write: if false; }
+    match /blog/{id}      { allow read: if true; allow write: if false; }
+    match /faqs/{id}      { allow read: if true; allow write: if false; }
+    match /testimonials/{id} { allow read: if true; allow write: if false; }
+
+    // Citas: crear libre, resto solo por staff (ajústalo después)
+    match /appointments/{id} {
+      allow create: if true;
+      allow read, update, delete: if request.auth != null && request.auth.token.role in ['staff','admin'];
+    }
+
+    // Por defecto: denegar
+    match /{document=**} { allow read, write: if false; }
+  }
+}
